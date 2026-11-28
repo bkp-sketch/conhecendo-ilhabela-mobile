@@ -66,21 +66,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [globalSearch, setGlobalSearch] = useState('');
   const [aiModalOpen, setAiModalOpen] = useState(false);
 
-  // Detecção inteligente de celular: redireciona automaticamente para a visão mobile otimizada
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || window.innerWidth < 640;
-      const urlParams = new URLSearchParams(window.location.search);
-      const preferDesktop = urlParams.get('desktop') || sessionStorage.getItem('prefer-desktop');
-      if (urlParams.get('desktop')) {
-        sessionStorage.setItem('prefer-desktop', 'true');
-      }
-      if (isMobile && !preferDesktop && pathname !== '/login') {
-        window.location.href = '/mobile.html';
-      }
-    }
-  }, [pathname]);
-
   if (pathname === '/login') {
     return (
       <>
@@ -257,46 +242,46 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* Main Content */}
       <div className="flex-1 lg:pl-64 flex flex-col min-w-0">
         {/* Topbar */}
-        <header className="no-print sticky top-0 z-30 h-16 border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md px-4 lg:px-6 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 flex-1 max-w-xl">
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(true)}
-              className="lg:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300"
-              aria-label="Abrir menu"
-            >
-              <Menu className="w-5 h-5" />
-            </button>
+        <header className="no-print sticky top-0 z-30 h-16 border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md px-3 lg:px-6 flex items-center justify-between gap-2 lg:gap-4">
+          <div className="flex items-center gap-2 flex-1 max-w-xl">
+            {/* Logo Mobile */}
+            <div className="lg:hidden w-8 h-8 rounded-lg overflow-hidden border border-cyan-500/30 shrink-0 bg-slate-950 flex items-center justify-center">
+              <img src="/icon-ilhabela.png" alt="Ilhabela" className="w-full h-full object-contain" />
+            </div>
+            <div className="lg:hidden min-w-0 mr-1">
+              <p className="font-heading font-bold text-xs truncate">Ilhabela</p>
+              <p className="text-[9px] text-cyan-500 font-semibold truncate">{state.currentUser.role}</p>
+            </div>
             <form onSubmit={handleGlobalSearch} className="relative flex-1">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={globalSearch}
                 onChange={(e) => setGlobalSearch(e.target.value)}
-                placeholder="Buscar OS, voucher, passageiro ou CPF..."
-                className="w-full pl-9 pr-4 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/70 focus:outline-none focus:ring-2 focus:ring-ocean-500/50"
+                placeholder="Buscar OS, voucher, cliente..."
+                className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/70 focus:outline-none focus:ring-2 focus:ring-ocean-500/50"
               />
             </form>
           </div>
 
-          <div className="flex items-center gap-2">
-            <a
-              href="/mobile.html"
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:text-ocean-500 hover:border-ocean-500/40 text-xs font-semibold transition-all cursor-pointer"
-              title="Abrir versão rápida otimizada para celular (Píer & WhatsApp)"
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <button
+              type="button"
+              onClick={() => setNewOrderModalOpen(true)}
+              className="lg:hidden p-2 rounded-xl bg-cyan-500 text-white font-bold text-xs flex items-center justify-center shadow-sm cursor-pointer"
+              title="Nova Ordem de Serviço"
             >
-              <Smartphone className="w-3.5 h-3.5 text-ocean-500" />
-              <span className="hidden md:inline">Modo Píer</span>
-            </a>
+              <Plus className="w-4 h-4" />
+            </button>
 
             <button
               type="button"
               onClick={() => setAiModalOpen(true)}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-cyan-500/15 via-sky-500/10 to-indigo-500/15 border border-cyan-500/40 text-cyan-600 dark:text-cyan-400 hover:border-cyan-500 font-semibold text-xs shadow-sm transition-all cursor-pointer"
+              className="flex items-center gap-1 px-2 sm:px-3 py-1.5 rounded-xl bg-gradient-to-r from-cyan-500/15 via-sky-500/10 to-indigo-500/15 border border-cyan-500/40 text-cyan-600 dark:text-cyan-400 hover:border-cyan-500 font-semibold text-xs shadow-sm transition-all cursor-pointer"
               title="Abrir Concierge Náutico com IA (Google AI Studio / Gemini)"
             >
               <Sparkles className="w-3.5 h-3.5 text-cyan-500 animate-pulse" />
-              <span>IA Studio</span>
+              <span className="hidden sm:inline">IA Studio</span>
             </button>
 
             <Link
@@ -393,8 +378,37 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
         </header>
 
-        <main className="flex-1 p-4 lg:p-6 max-w-[1600px] w-full mx-auto">{children}</main>
+        <main className="flex-1 p-3 sm:p-4 lg:p-6 max-w-[1600px] w-full mx-auto pb-24 lg:pb-6">{children}</main>
       </div>
+
+      {/* Bottom Navigation Bar (Mobile Nativo) */}
+      <nav className="no-print lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 grid grid-cols-5 px-1 py-1.5 pb-[calc(6px+env(safe-area-inset-bottom))] shadow-lg">
+        {[
+          { href: '/', label: 'Painel', icon: LayoutDashboard },
+          { href: '/ordens-servico', label: 'Ordens', icon: FileText },
+          { href: '/operacao', label: 'Píer', icon: Anchor },
+          { href: '/cadastros', label: 'Frota', icon: Ship },
+          { href: '/financeiro', label: 'Financeiro', icon: Landmark },
+        ].map((item) => {
+          const Icon = item.icon;
+          const active = pathname === item.href;
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={cn(
+                'flex flex-col items-center justify-center py-1 px-1 rounded-xl text-[10px] font-semibold transition-all',
+                active
+                  ? 'text-cyan-500 bg-cyan-500/10 dark:text-cyan-400'
+                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+              )}
+            >
+              <Icon className="w-5 h-5 mb-0.5" />
+              <span className="truncate">{item.label}</span>
+            </Link>
+          );
+        })}
+      </nav>
 
       <NewOrderModal />
       <VoucherModal />
