@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
@@ -26,6 +26,7 @@ import {
   AlertTriangle,
   Info,
   Sparkles,
+  Smartphone,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useErp } from '@/context/ErpContext';
@@ -64,6 +65,21 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [notifOpen, setNotifOpen] = useState(false);
   const [globalSearch, setGlobalSearch] = useState('');
   const [aiModalOpen, setAiModalOpen] = useState(false);
+
+  // Detecção inteligente de celular: redireciona automaticamente para a visão mobile otimizada
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || window.innerWidth < 640;
+      const urlParams = new URLSearchParams(window.location.search);
+      const preferDesktop = urlParams.get('desktop') || sessionStorage.getItem('prefer-desktop');
+      if (urlParams.get('desktop')) {
+        sessionStorage.setItem('prefer-desktop', 'true');
+      }
+      if (isMobile && !preferDesktop && pathname !== '/login') {
+        window.location.href = '/mobile.html';
+      }
+    }
+  }, [pathname]);
 
   if (pathname === '/login') {
     return (
@@ -264,6 +280,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
 
           <div className="flex items-center gap-2">
+            <a
+              href="/mobile.html"
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:text-ocean-500 hover:border-ocean-500/40 text-xs font-semibold transition-all cursor-pointer"
+              title="Abrir versão rápida otimizada para celular (Píer & WhatsApp)"
+            >
+              <Smartphone className="w-3.5 h-3.5 text-ocean-500" />
+              <span className="hidden md:inline">Modo Píer</span>
+            </a>
+
             <button
               type="button"
               onClick={() => setAiModalOpen(true)}
