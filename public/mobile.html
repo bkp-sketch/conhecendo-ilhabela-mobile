@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Conhecendo Ilhabela · Tindo Next Mobile ERP</title>
+  <style>
+    :root {
+      --bg: #f0f9ff;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #0ea5e9;
+      --primary-hover: #0284c7;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+    }
+    html.dark {
+      --bg: #020617;
+      --surface: #0f172a;
+      --surface-2: #1e293b;
+      --border: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #0ea5e9;
+      --primary-hover: #38bdf8;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #f43f5e;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      padding-bottom: calc(82px + env(safe-area-inset-bottom));
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .hidden { display: none !important; }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-icon {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: rgba(14, 165, 233, 0.14);
+      border: 1px solid rgba(14, 165, 233, 0.35);
+      color: var(--primary);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .brand-title { font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 11px; color: var(--muted); }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    /* Buttons & Inputs */
+    button, .btn {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      min-height: 44px;
+      padding: 0 14px;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity .15s, background .15s, transform .1s;
+    }
+    button:active { transform: scale(0.98); }
+    .btn-icon { width: 44px; padding: 0; background: var(--surface-2); color: var(--text); border-color: var(--border); }
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    .btn-success { background: var(--success); color: #ffffff; }
+    .btn-warning { background: var(--warning); color: #0f172a; }
+    .btn-outline { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-sm { min-height: 36px; padding: 0 10px; font-size: 12px; border-radius: 10px; }
+
+    input, select, textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+    }
+    textarea { min-height: 68px; resize: vertical; }
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+
+    /* Layout Container */
+    .container { max-width: 1024px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 8px; border-radius: 8px; font-size: 11px; font-weight: 700;
+    }
+    .b-ocean { background: rgba(14,165,233,.16); color: #38bdf8; }
+    .b-ok { background: rgba(16,185,129,.16); color: #10b981; }
+    .b-warn { background: rgba(245,158,11,.18); color: #f59e0b; }
+    .b-err { background: rgba(244,63,94,.16); color: #f43f5e; }
+
+    .kpi-box { background: var(--surface-2); border-radius: 12px; padding: 10px 12px; }
+    .kpi-label { font-size: 11px; color: var(--muted); }
+    .kpi-val { font-size: 18px; font-weight: 800; margin-top: 2px; }
+
+    .progress-track { width: 100%; height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 99px; background: var(--primary); transition: width .25s; }
+
+    .seg-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+    .seg-btn {
+      min-height: 38px; padding: 0 12px; border-radius: 10px; font-size: 12px;
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted); white-space: nowrap;
+    }
+    .seg-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Bottom Mobile Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    }
+    .nav-item {
+      min-height: 52px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 2px;
+      border-radius: 10px;
+    }
+    .nav-item.active { color: var(--primary); background: rgba(14, 165, 233, 0.1); }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(4px);
+      display: flex; align-items: flex-end; justify-content: center;
+      padding: 0;
+    }
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; padding: 16px; }
+      .modal-sheet { border-radius: 20px !important; max-height: 90vh; }
+    }
+    .modal-sheet {
+      width: 100%; max-width: 640px; max-height: 92vh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px 20px 0 0;
+      display: flex; flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-head { padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .modal-body { padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+
+    /* Toast */
+    .toast {
+      position: fixed; top: 70px; left: 50%; transform: translateX(-50%);
+      z-index: 80;
+      background: #0f172a; color: #f8fafc;
+      border: 1px solid #38bdf8;
+      padding: 10px 16px; border-radius: 12px;
+      font-size: 13px; font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0,0,0,.45);
+      max-width: 92vw; text-align: center;
+    }
+
+    /* Voucher Print Area */
+    .voucher-paper {
+      background: #ffffff; color: #0f172a; border-radius: 14px; padding: 16px;
+      border: 1px solid #cbd5e1;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; color: #000; padding: 0; }
+      .modal-backdrop { position: static; background: none; padding: 0; }
+      .modal-sheet { border: none; max-height: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- TOPBAR -->
+  <header class="topbar no-print">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M12 10v4"/><path d="M12 2v3"/></svg>
+      </div>
+      <div style="min-width:0">
+        <div class="brand-title">Conhecendo Ilhabela</div>
+        <div class="brand-sub mono">#781 Felipe · Tindo Next</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="btn-icon" onclick="toggleTheme()" title="Alternar Tema">
+        <svg id="theme-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      </button>
+      <button type="button" class="btn-icon" onclick="openLoginModal()" title="Conta / Login">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </button>
+      <button type="button" class="btn-primary btn-sm" onclick="openNewOrderModal()">+ Nova OS</button>
+    </div>
+  </header>
+
+  <!-- MAIN VIEWPORT -->
+  <main id="app-main" class="container no-print"></main>
+
+  <!-- BOTTOM NAVIGATION (MOBILE-FIRST) -->
+  <nav class="bottom-nav no-print" aria-label="Menu principal">
+    <button type="button" class="nav-item active" data-tab="painel" onclick="switchTab('painel')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+      <span>Painel</span>
+    </button>
+    <button type="button" class="nav-item" data-tab="os" onclick="switchTab('os')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+      <span>Ordens OS</span>
+    </button>
+    <button type="button" class="nav-item" data-tab="operacao" onclick="switchTab('operacao')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="3"/><line x1="12" x2="12" y1="22" y2="8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/></svg>
+      <span>Embarque</span>
+    </button>
+    <button type="button" class="nav-item" data-tab="catalogo" onclick="switchTab('catalogo')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" x2="9" y1="3" y2="18"/><line x1="15" x2="15" y1="6" y2="21"/></svg>
+      <span>Catálogo</span>
+    </button>
+    <button type="button" class="nav-item" data-tab="financeiro" onclick="switchTab('financeiro')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>
+      <span>Financeiro</span>
+    </button>
+  </nav>
+
+  <!-- MODAL CONTAINER -->
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast hidden"></div>
+
+  <script>
+    const STORAGE_KEY = 'ilhabela_mobile_html_v1';
+
+    function isoToday(offsetDays = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      return d.toISOString().slice(0, 10);
+    }
+    function brDate(iso) {
+      if (!iso) return '-';
+      const p = iso.split('-');
+      return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : iso;
+    }
+    function brl(v) {
+      return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(Number(v || 0));
+    }
+
+    const TODAY = isoToday(0);
+    const TOMORROW = isoToday(1);
+    const YESTERDAY = isoToday(-1);
+
+    function createSeed() {
+      return {
+        currentTab: 'painel',
+        opSubTab: 'checkin',
+        finSubTab: 'receber',
+        catFilter: 'Todos',
+        searchQuery: '',
+        selectedStmtId: null,
+        vessels: [
+          { id: 'ves-00', name: 'Conhecendo Ilhabela 0', model: 'Lancha Vitare 760', code: '00', capacity: 14, captain: 'Cmte. Rodrigo Mendes' },
+          { id: 'ves-01', name: 'Conhecendo Ilhabela 01', model: 'Lancha CF 29 Pés', code: '01', capacity: 26, captain: 'Cmte. Marcelo Tavares' },
+          { id: 'ves-02', name: 'Conhecendo Ilhabela 02', model: 'Lancha CF 29 Pés', code: '02', capacity: 26, captain: 'Cmte. Rafael Costa' },
+        ],
+        sellers: [
+          { id: 'sel-1', name: 'Luana', pct: 8 },
+          { id: 'sel-2', name: 'Felipe Luiz de Oliveira Lima', pct: 10 },
+          { id: 'sel-3', name: 'Leonardo', pct: 8 },
+          { id: 'sel-4', name: 'Lucas', pct: 8 },
+          { id: 'sel-5', name: 'Venda online', pct: 0 },
+        ],
+        channels: ['WhatsApp', 'Instagram', 'Site agência', 'Hotel', 'Venda de rua', 'Indicação', 'TripAdvisor', 'Google'],
+        piers: ['Praia do Perequê', 'São Francisco', 'Píer da Vila (Centro)', 'Marina Porto Ilhabela'],
+        tours: [
+          { id: 't-25800', code: '25800', name: 'Alcatrazes', type: 'Regular', adt: 500, chd: 500, inf: 0, sen: 500, time: '08:00', ecom: true, items: 'Voucher ICMBio, Colete salva-vidas, Água' },
+          { id: 't-24494', code: '24494', name: 'Avistamento de Cetáceos Básico', type: 'Regular', adt: 400, chd: 200, inf: 0, sen: 350, time: '07:30', ecom: true, items: 'Colete, Boias, Snorkel, Drone, Lanche, Wi-Fi, Palestra' },
+          { id: 't-24496', code: '24496', name: 'Avistamento de Cetáceos Premium', type: 'Regular', adt: 500, chd: 250, inf: 0, sen: 450, time: '07:30', ecom: true, items: 'Kit Básico + Banheiro a bordo' },
+          { id: 't-24487', code: '24487', name: 'Bonete', type: 'Regular', adt: 250, chd: 125, inf: 0, sen: 250, time: '09:30', ecom: true, items: 'Colete Salva Vidas, Boias espaguetes, Máscara e snorkel' },
+          { id: 't-24486', code: '24486', name: 'Castelhanos Mar x Mar', type: 'Regular', adt: 250, chd: 125, inf: 0, sen: 250, time: '09:30', ecom: true, items: 'Colete Salva Vidas, Boias espaguetes, Máscara e snorkel' },
+          { id: 't-24490', code: '24490', name: 'Montão de Trigo + Ilhas', type: 'Regular', adt: 260, chd: 130, inf: 0, sen: 260, time: '09:00', ecom: true, items: 'Colete Salva Vidas, Boias espaguetes, Máscara e snorkel' },
+          { id: 't-24498', code: '24498', name: 'Praia da Fome e Poço', type: 'Regular', adt: 180, chd: 90, inf: 0, sen: 180, time: '10:00', ecom: true, items: 'Colete Salva Vidas, Boias espaguetes, Máscara e snorkel' },
+          { id: 't-24501', code: '24501', name: 'City Tour Privativo', type: 'Privativo', adt: 800, chd: 0, inf: 0, sen: 0, time: '09:30', ecom: false, items: 'Colete, Boias, Snorkel, Cooler água/gelo, Som Bluetooth' },
+          { id: 't-24503', code: '24503', name: 'Pôr do Sol Privativo', type: 'Privativo', adt: 800, chd: 0, inf: 0, sen: 0, time: '16:30', ecom: true, items: 'Colete, Boias, Snorkel, Cooler água/gelo, Som Bluetooth' },
+          { id: 't-24500', code: '24500', name: 'Roteiro Curto Privativo', type: 'Privativo', adt: 600, chd: 0, inf: 0, sen: 0, time: '10:00', ecom: false, items: 'Colete, Boias, Snorkel, Cooler água/gelo, Som Bluetooth' },
+          { id: 't-24502', code: '24502', name: 'Snorkel Privativo', type: 'Privativo', adt: 800, chd: 0, inf: 0, sen: 0, time: '09:30', ecom: false, items: 'Colete, Boias, Snorkel, Cooler água/gelo, Som Bluetooth' },
+          { id: 't-24505', code: '24505', name: 'Super Norte Privativo', type: 'Privativo', adt: 1600, chd: 0, inf: 0, sen: 0, time: '09:30', ecom: true, items: 'Colete, Boias, Snorkel, Cooler água/gelo, Som Bluetooth' },
+          { id: 't-24506', code: '24506', name: 'Roteiro Churrasco Privativo', type: 'Privativo', adt: 1800, chd: 0, inf: 0, sen: 0, time: '09:30', ecom: true, items: 'Kit Privativo + Churrasqueira a bordo' },
+        ],
+        coupons: [
+          { code: 'ILHABELA5', pct: 5 },
+          { code: 'VERAO10', pct: 10 },
+        ],
+        schedules: [
+          { id: 'sch-1', code: 'AG-9041', date: TODAY, time: '09:30', tourName: 'Castelhanos Mar x Mar', vesselId: 'ves-01' },
+          { id: 'sch-2', code: 'AG-9042', date: TODAY, time: '09:30', tourName: 'Bonete', vesselId: 'ves-02' },
+          { id: 'sch-3', code: 'AG-9043', date: TODAY, time: '09:30', tourName: 'Super Norte Privativo', vesselId: 'ves-00' },
+        ],
+        orders: [
+          { id: 'o-1', osCode: '2214084', customer: 'LUENE MARJORIE BOLDRIN', cpf: '384.910.228-41', phone: '11994213310', hotel: 'Pousada Barra do Piúva', tourName: 'Castelhanos Mar x Mar', type: 'Regular', date: TODAY, time: '09:30', pier: 'Praia do Perequê', pax: { adt: 2, chd: 1, inf: 0, sen: 0 }, total: 580, paid: 0, balance: 580, method: 'Não informado', seller: 'Luana', channel: 'WhatsApp', boarding: 'Aguardando', scheduleId: 'sch-1' },
+          { id: 'o-2', osCode: '2223709', customer: 'DENISE BRITO', cpf: '291.440.118-02', phone: '11982107745', hotel: 'Hotel Real Villa Bella', tourName: 'Bonete', type: 'Regular', date: TODAY, time: '09:30', pier: 'Praia do Perequê', pax: { adt: 4, chd: 0, inf: 0, sen: 0 }, total: 1000, paid: 0, balance: 1000, method: 'PIX', seller: 'Luana', channel: 'Instagram', boarding: 'Embarcado', scheduleId: 'sch-2' },
+          { id: 'o-3', osCode: '2224243', customer: 'CREANE FRANCA DAS VIRGENS', cpf: '412.559.808-19', phone: '11971238820', hotel: 'Pousada Perequê', tourName: 'Super Norte Privativo', type: 'Privativo', date: TODAY, time: '09:30', pier: 'São Francisco', pax: { adt: 5, chd: 1, inf: 0, sen: 0 }, total: 1390, paid: 0, balance: 1390, method: 'Cartão de Crédito', seller: 'Luana', channel: 'Site agência', boarding: 'Aguardando', scheduleId: 'sch-3' },
+          { id: 'o-4', osCode: '2236373', customer: 'RODRIGO FERNANDES LAMBIZANI', cpf: '335.118.498-77', phone: '19991824411', hotel: 'Casa Itaquanduba', tourName: 'Montão de Trigo + Ilhas', type: 'Regular', date: TODAY, time: '09:30', pier: 'Praia do Perequê', pax: { adt: 2, chd: 0, inf: 0, sen: 0 }, total: 520, paid: 0, balance: 520, method: 'PIX', seller: 'Luana', channel: 'WhatsApp', boarding: 'Aguardando', scheduleId: 'sch-1' },
+          { id: 'o-5', osCode: '2226478', customer: 'VIVIANE SOARES GRIECO', cpf: '368.774.208-53', phone: '11996015529', hotel: 'Hotel TW Guaimbê', tourName: 'Avistamento de Cetáceos Premium', type: 'Regular', date: TOMORROW, time: '07:30', pier: 'Praia do Perequê', pax: { adt: 2, chd: 0, inf: 0, sen: 0 }, total: 1000, paid: 500, balance: 500, method: 'PIX', seller: 'Luana', channel: 'Hotel', boarding: 'Aguardando', scheduleId: '' },
+          { id: 'o-6', osCode: '2236379', customer: 'PATRÍCIA ALMEIDA SOUZA', cpf: '401.229.338-11', phone: '12997441020', hotel: 'Pousada Vila das Velas', tourName: 'Alcatrazes', type: 'Regular', date: TOMORROW, time: '08:00', pier: 'Praia do Perequê', pax: { adt: 3, chd: 0, inf: 0, sen: 0 }, total: 1500, paid: 1500, balance: 0, method: 'PIX', seller: 'Leonardo', channel: 'Venda de rua', boarding: 'Aguardando', scheduleId: '' },
+        ],
+        statements: [
+          { id: 'st-1', date: TODAY, time: '08:42', desc: 'PIX RECEBIDO — RODRIGO FERNANDES LAMBIZANI', amount: 520, reconciled: false },
+          { id: 'st-2', date: TODAY, time: '09:05', desc: 'PIX RECEBIDO — DENISE BRITO', amount: 1000, reconciled: false },
+          { id: 'st-3', date: YESTERDAY, time: '16:10', desc: 'PIX RECEBIDO — PATRÍCIA ALMEIDA SOUZA', amount: 1500, reconciled: true },
+        ],
+      };
+    }
+
+    let state = (() => {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return createSeed();
+    })();
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast-root');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+    }
+
+    function switchTab(tab) {
+      state.currentTab = tab;
+      document.querySelectorAll('.nav-item').forEach((b) => {
+        b.classList.toggle('active', b.dataset.tab === tab);
+      });
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function totalPax(o) {
+      return (o.pax.adt || 0) + (o.pax.chd || 0) + (o.pax.inf || 0) + (o.pax.sen || 0);
+    }
+
+    function settleOrder(id) {
+      const ord = state.orders.find((o) => o.id === id);
+      if (!ord) return;
+      ord.paid = ord.total;
+      ord.balance = 0;
+      if (ord.method === 'Não informado') ord.method = 'PIX';
+      saveState();
+      showToast(`OS #${ord.osCode} quitada com sucesso!`);
+      render();
+    }
+
+    function toggleBoarding(id) {
+      const ord = state.orders.find((o) => o.id === id);
+      if (!ord) return;
+      ord.boarding = ord.boarding === 'Embarcado' ? 'Aguardando' : 'Embarcado';
+      saveState();
+      showToast(ord.boarding === 'Embarcado' ? `Embarque confirmado: ${ord.customer}` : `Embarque desconfirmado`);
+      render();
+    }
+
+    function assignBoat(orderId, schId) {
+      const ord = state.orders.find((o) => o.id === orderId);
+      if (!ord) return;
+      ord.scheduleId = schId;
+      saveState();
+      showToast('Reserva alocada na lancha!');
+      render();
+    }
+
+    function reconcilePix(stmtId, orderId) {
+      const st = state.statements.find((s) => s.id === stmtId);
+      const ord = state.orders.find((o) => o.id === orderId);
+      if (!st || !ord) return;
+      st.reconciled = true;
+      ord.paid = ord.total;
+      ord.balance = 0;
+      ord.method = 'PIX';
+      state.selectedStmtId = null;
+      saveState();
+      showToast(`PIX ${brl(st.amount)} conciliado com OS #${ord.osCode}!`);
+      render();
+    }
+
+    function resetAll() {
+      state = createSeed();
+      saveState();
+      showToast('Dados originais da Conhecendo Ilhabela restaurados!');
+      render();
+    }
+
+    /* ================= RENDER VIEWS ================= */
+    function renderPainel() {
+      const todayOrders = state.orders.filter((o) => o.date === TODAY);
+      const tomorrowOrders = state.orders.filter((o) => o.date === TOMORROW);
+      const todayPax = todayOrders.reduce((a, o) => a + totalPax(o), 0);
+      const tomorrowPax = tomorrowOrders.reduce((a, o) => a + totalPax(o), 0);
+      const pierPending = todayOrders.reduce((a, o) => a + o.balance, 0);
+      const openReceivables = state.orders.filter((o) => o.balance > 0);
+      const openTotal = openReceivables.reduce((a, o) => a + o.balance, 0);
+      const pendingPix = state.statements.filter((s) => !s.reconciled).length;
+
+      return `
+        <div class="grid-2">
+          <div class="card">
+            <div class="row-between"><span class="badge b-ocean">HOJE · ${brDate(TODAY)}</span></div>
+            <div class="kpi-val mono" style="margin-top:8px">${todayOrders.length} OS / ${todayPax} PAX</div>
+            <div class="kpi-label">Passeios programados hoje</div>
+          </div>
+          <div class="card">
+            <div class="row-between"><span class="badge b-ocean">AMANHÃ · ${brDate(TOMORROW)}</span></div>
+            <div class="kpi-val mono" style="margin-top:8px">${tomorrowOrders.length} OS / ${tomorrowPax} PAX</div>
+            <div class="kpi-label">Saídas previstas amanhã</div>
+          </div>
+          <div class="card" onclick="switchTab('operacao')" style="cursor:pointer;border-color:rgba(245,158,11,.45)">
+            <div class="kpi-label" style="color:var(--warning);font-weight:700">A COBRAR NO PÍER HOJE</div>
+            <div class="kpi-val mono" style="color:var(--warning)">${brl(pierPending)}</div>
+            <div class="kpi-label">Toque para check-in →</div>
+          </div>
+          <div class="card" onclick="switchTab('financeiro')" style="cursor:pointer;border-color:rgba(16,185,129,.45)">
+            <div class="kpi-label" style="color:var(--success);font-weight:700">OPEN FINANCE C6 BANK</div>
+            <div class="kpi-val mono" style="color:var(--success)">${pendingPix} PIX pendentes</div>
+            <div class="kpi-label">Conciliar extrato →</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row-between" style="margin-bottom:10px">
+            <strong>Contas a receber para os próximos dias</strong>
+            <span class="badge b-warn mono">Saldo: ${brl(openTotal)}</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            ${openReceivables.map((o) => `
+              <div style="padding:10px;border-radius:12px;background:var(--surface-2);display:flex;justify-content:space-between;align-items:center;gap:10px">
+                <div style="min-width:0">
+                  <div style="font-weight:700;font-size:13px">${o.customer}</div>
+                  <div class="mono" style="font-size:11px;color:var(--muted)">OS #${o.osCode} · ${brDate(o.date)} · ${o.method}</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
+                  <strong class="mono" style="color:var(--warning)">${brl(o.balance)}</strong>
+                  <button type="button" class="btn-success btn-sm" onclick="settleOrder('${o.id}')">Baixar</button>
+                </div>
+              </div>
+            `).join('') || '<p style="color:var(--muted);margin:0">Todos os recebíveis estão quitados!</p>'}
+          </div>
+        </div>
+
+        <div class="card">
+          <strong style="display:block;margin-bottom:10px">Escala das Lanchas Hoje (${brDate(TODAY)})</strong>
+          <div class="grid-3">
+            ${state.schedules.map((s) => {
+              const v = state.vessels.find((x) => x.id === s.vesselId);
+              const pax = state.orders.filter((o) => o.scheduleId === s.id).reduce((a, o) => a + totalPax(o), 0);
+              const pct = v ? Math.min(100, Math.round((pax / v.capacity) * 100)) : 0;
+              return `
+                <div style="padding:12px;border-radius:12px;background:var(--surface-2)">
+                  <div class="row-between">
+                    <strong style="font-size:13px">${s.tourName}</strong>
+                    <span class="badge b-ocean mono">${s.time}</span>
+                  </div>
+                  <div style="font-size:12px;color:var(--muted);margin:4px 0 8px">${v ? v.name : ''} · ${v ? v.captain : ''}</div>
+                  <div class="row-between mono" style="font-size:11px;margin-bottom:4px">
+                    <span>Ocupação</span><span>${pax}/${v ? v.capacity : 0} PAX (${pct}%)</span>
+                  </div>
+                  <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderOS() {
+      const q = (state.searchQuery || '').trim().toLowerCase();
+      const list = state.orders.filter((o) =>
+        !q ||
+        o.osCode.includes(q) ||
+        o.customer.toLowerCase().includes(q) ||
+        o.tourName.toLowerCase().includes(q) ||
+        o.cpf.includes(q)
+      );
+      return `
+        <div class="card">
+          <div class="row-between" style="margin-bottom:10px">
+            <strong>Ordens de Serviço (${list.length})</strong>
+            <button type="button" class="btn-primary btn-sm" onclick="openNewOrderModal()">+ Nova OS</button>
+          </div>
+          <input type="text" value="${state.searchQuery}" oninput="state.searchQuery=this.value;render()" placeholder="Buscar por OS, nome, passeio ou CPF..." />
+        </div>
+        ${list.map((o) => `
+          <div class="card">
+            <div class="row-between">
+              <span class="mono" style="color:var(--primary);font-weight:700">OS #${o.osCode}</span>
+              <span class="badge ${o.boarding === 'Embarcado' ? 'b-ok' : 'b-ocean'}">${o.boarding}</span>
+            </div>
+            <div style="font-weight:700;font-size:15px;margin-top:4px">${o.customer}</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:2px">
+              ${o.tourName} (${o.type}) · ${brDate(o.date)} ${o.time} · ${o.pier}
+            </div>
+            <div class="row-between" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border)">
+              <div class="mono" style="font-size:12px">
+                <div>Total: <strong>${brl(o.total)}</strong> (${totalPax(o)} PAX)</div>
+                <div style="color:${o.balance > 0 ? 'var(--warning)' : 'var(--success)'}">
+                  ${o.balance > 0 ? 'A cobrar: ' + brl(o.balance) : 'Quitado (' + o.method + ')'}
+                </div>
+              </div>
+              <div style="display:flex;gap:6px">
+                <button type="button" class="btn-outline btn-sm" onclick="openVoucher('${o.id}')">Voucher</button>
+                ${o.balance > 0 ? `<button type="button" class="btn-warning btn-sm" onclick="settleOrder('${o.id}')">Receber</button>` : ''}
+              </div>
+            </div>
+          </div>
+        `).join('')}
+      `;
+    }
+
+    function renderOperacao() {
+      const todayOrders = state.orders.filter((o) => o.date === TODAY);
+      return `
+        <div class="seg-tabs">
+          <button type="button" class="seg-btn ${state.opSubTab === 'checkin' ? 'active' : ''}" onclick="state.opSubTab='checkin';render()">Check-in Píer</button>
+          <button type="button" class="seg-btn ${state.opSubTab === 'escala' ? 'active' : ''}" onclick="state.opSubTab='escala';render()">Escala & Lanchas</button>
+          <button type="button" class="seg-btn ${state.opSubTab === 'marinha' ? 'active' : ''}" onclick="state.opSubTab='marinha';render()">Lista da Marinha</button>
+        </div>
+
+        ${state.opSubTab === 'checkin' ? todayOrders.map((o) => `
+          <div class="card" style="${o.balance > 0 ? 'border-color:rgba(245,158,11,.5)' : ''}">
+            <div class="row-between">
+              <span class="mono" style="color:var(--primary);font-weight:700">#${o.osCode} · ${o.time}</span>
+              <span class="badge b-ocean mono">${totalPax(o)} PAX</span>
+            </div>
+            <div style="font-weight:700;font-size:15px;margin-top:4px">${o.customer}</div>
+            <div style="font-size:12px;color:var(--muted)">${o.tourName} · ${o.pier} · ${o.hotel}</div>
+            ${o.balance > 0 ? `<div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(245,158,11,.15);color:var(--warning);font-size:12px;font-weight:700">Cobrar ${brl(o.balance)} antes de embarcar</div>` : ''}
+            <div class="grid-2" style="margin-top:10px">
+              ${o.balance > 0 ? `<button type="button" class="btn-warning" onclick="settleOrder('${o.id}')">Receber ${brl(o.balance)}</button>` : `<button type="button" class="btn-outline" onclick="openVoucher('${o.id}')">Ver Voucher</button>`}
+              <button type="button" class="${o.boarding === 'Embarcado' ? 'btn-outline' : 'btn-success'}" onclick="toggleBoarding('${o.id}')">
+                ${o.boarding === 'Embarcado' ? 'Embarcado (Desfazer)' : 'Confirmar Embarque'}
+              </button>
+            </div>
+          </div>
+        `).join('') : ''}
+
+        ${state.opSubTab === 'escala' ? `
+          <div class="grid-3">
+            ${state.schedules.map((s) => {
+              const v = state.vessels.find((x) => x.id === s.vesselId);
+              const alocados = todayOrders.filter((o) => o.scheduleId === s.id);
+              const pax = alocados.reduce((a, o) => a + totalPax(o), 0);
+              return `
+                <div class="card">
+                  <div class="row-between">
+                    <span class="mono" style="color:var(--primary);font-weight:700">${s.code} · ${s.time}</span>
+                    <span class="badge b-ocean mono">${pax}/${v.capacity} PAX</span>
+                  </div>
+                  <div style="font-weight:700;margin-top:4px">${s.tourName}</div>
+                  <div style="font-size:12px;color:var(--muted);margin-bottom:10px">${v.name} (${v.model})</div>
+                  ${alocados.map((a) => `<div style="font-size:12px;padding:6px 8px;background:var(--surface-2);border-radius:8px;margin-bottom:4px" class="row-between"><span>${a.customer}</span><strong class="mono">${totalPax(a)}p</strong></div>`).join('') || '<div style="font-size:12px;color:var(--muted)">Sem reservas alocadas</div>'}
+                </div>
+              `;
+            }).join('')}
+          </div>
+          <div class="card">
+            <strong style="display:block;margin-bottom:8px">Alocar OS nas Embarcações</strong>
+            ${todayOrders.map((o) => `
+              <div style="margin-bottom:10px">
+                <label>#${o.osCode} · ${o.customer} (${o.tourName})</label>
+                <select onchange="assignBoat('${o.id}', this.value)">
+                  <option value="">Selecionar lancha...</option>
+                  ${state.schedules.map((s) => {
+                    const v = state.vessels.find((x) => x.id === s.vesselId);
+                    return `<option value="${s.id}" ${o.scheduleId === s.id ? 'selected' : ''}>${v.name} — ${s.tourName} (${s.time})</option>`;
+                  }).join('')}
+                </select>
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
+
+        ${state.opSubTab === 'marinha' ? `
+          <div class="card voucher-paper">
+            <div class="row-between" style="border-bottom:1px solid #cbd5e1;padding-bottom:8px;margin-bottom:10px">
+              <div>
+                <strong>Manifesto de Passageiros — Marinha do Brasil</strong>
+                <div style="font-size:12px;color:#475569">Conhecendo Ilhabela · Saídas de ${brDate(TODAY)}</div>
+              </div>
+              <button type="button" class="btn-primary btn-sm no-print" onclick="window.print()">Imprimir / PDF</button>
+            </div>
+            ${state.schedules.map((s) => {
+              const v = state.vessels.find((x) => x.id === s.vesselId);
+              const alocados = todayOrders.filter((o) => o.scheduleId === s.id);
+              return `
+                <div style="margin-bottom:14px">
+                  <div style="background:#e2e8f0;padding:6px 10px;border-radius:8px;font-weight:700;font-size:12px">
+                    ${v.name} · ${v.captain} · ${s.tourName} (${s.time})
+                  </div>
+                  ${alocados.map((o, idx) => `
+                    <div style="padding:6px 4px;border-bottom:1px solid #e2e8f0;font-size:12px" class="row-between">
+                      <span>${idx + 1}. <strong>${o.customer}</strong> (OS #${o.osCode})</span>
+                      <span class="mono">CPF ${o.cpf} · ${totalPax(o)} PAX</span>
+                    </div>
+                  `).join('') || '<div style="font-size:12px;color:#64748b;padding:6px">Nenhum passageiro alocado</div>'}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function renderCatalogo() {
+      const list = state.tours.filter((t) => state.catFilter === 'Todos' || t.type === state.catFilter);
+      return `
+        <div class="card row-between">
+          <div>
+            <strong>Catálogo Real (${state.tours.length} roteiros)</strong>
+            <div style="font-size:12px;color:var(--muted)">Tarifário oficial Ilhabela/SP</div>
+          </div>
+          <div class="seg-tabs">
+            ${['Todos', 'Regular', 'Privativo'].map((f) => `<button type="button" class="seg-btn ${state.catFilter === f ? 'active' : ''}" onclick="state.catFilter='${f}';render()">${f}</button>`).join('')}
+          </div>
+        </div>
+        <div class="grid-3">
+          ${list.map((t) => `
+            <div class="card">
+              <div class="row-between">
+                <span class="mono" style="font-size:11px;color:var(--muted)">#${t.code} · ${t.time}</span>
+                <span class="badge ${t.type === 'Privativo' ? 'b-warn' : 'b-ocean'}">${t.type}</span>
+              </div>
+              <div style="font-weight:700;font-size:15px;margin-top:4px">${t.name}</div>
+              <div class="kpi-box mono" style="margin:10px 0;font-size:12px">
+                ${t.type === 'Privativo'
+                  ? `Valor Lancha: <strong>${brl(t.adt)}</strong>`
+                  : `ADT ${brl(t.adt)} · CHD ${brl(t.chd)}`}
+              </div>
+              <div style="font-size:12px;color:var(--muted)">Inclusos: ${t.items}</div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="card">
+          <strong style="display:block;margin-bottom:8px">Frota Oficial (${state.vessels.length} Embarcações)</strong>
+          <div class="grid-3">
+            ${state.vessels.map((v) => `
+              <div class="kpi-box">
+                <div style="font-weight:700">${v.name}</div>
+                <div style="font-size:12px;color:var(--muted)">${v.model} · Cód ${v.code}</div>
+                <div class="mono" style="font-size:12px;margin-top:4px;color:var(--primary)">${v.capacity} PAX · ${v.captain}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFinanceiro() {
+      const openList = state.orders.filter((o) => o.balance > 0);
+      const paidTotal = state.orders.reduce((a, o) => a + o.paid, 0);
+      const openTotal = openList.reduce((a, o) => a + o.balance, 0);
+
+      return `
+        <div class="grid-2">
+          <div class="kpi-box card"><div class="kpi-label">Recebido (Caixa / C6)</div><div class="kpi-val mono" style="color:var(--success)">${brl(paidTotal)}</div></div>
+          <div class="kpi-box card"><div class="kpi-label">Saldo a Receber</div><div class="kpi-val mono" style="color:var(--warning)">${brl(openTotal)}</div></div>
+        </div>
+
+        <div class="seg-tabs">
+          <button type="button" class="seg-btn ${state.finSubTab === 'receber' ? 'active' : ''}" onclick="state.finSubTab='receber';render()">Títulos em Aberto</button>
+          <button type="button" class="seg-btn ${state.finSubTab === 'openfinance' ? 'active' : ''}" onclick="state.finSubTab='openfinance';render()">Open Finance C6</button>
+          <button type="button" class="seg-btn ${state.finSubTab === 'comissoes' ? 'active' : ''}" onclick="state.finSubTab='comissoes';render()">Comissões</button>
+          <button type="button" class="seg-btn ${state.finSubTab === 'sistema' ? 'active' : ''}" onclick="state.finSubTab='sistema';render()">Sistema</button>
+        </div>
+
+        ${state.finSubTab === 'receber' ? `
+          <div class="card" style="display:flex;flex-direction:column;gap:8px">
+            <strong>Contas a Receber (${openList.length})</strong>
+            ${openList.map((o) => `
+              <div class="kpi-box row-between">
+                <div>
+                  <div style="font-weight:700">${o.customer}</div>
+                  <div class="mono" style="font-size:11px;color:var(--muted)">OS #${o.osCode} · Venc: ${brDate(o.date)}</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px">
+                  <strong class="mono" style="color:var(--warning)">${brl(o.balance)}</strong>
+                  <button type="button" class="btn-success btn-sm" onclick="settleOrder('${o.id}')">Baixar</button>
+                </div>
+              </div>
+            `).join('') || '<p style="color:var(--muted)">Nenhum título em aberto.</p>'}
+          </div>
+        ` : ''}
+
+        ${state.finSubTab === 'openfinance' ? `
+          <div class="card">
+            <strong>1. Extrato C6 BANK (Ag 0001 / CC 41942027-4)</strong>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">
+              ${state.statements.map((s) => `
+                <button type="button" ${s.reconciled ? 'disabled' : ''} onclick="state.selectedStmtId='${s.id}';render()"
+                  style="width:100%;justify-content:space-between;background:${state.selectedStmtId === s.id ? 'rgba(14,165,233,.18)' : 'var(--surface-2)'};border:1px solid ${state.selectedStmtId === s.id ? 'var(--primary)' : 'var(--border)'};color:var(--text);padding:10px 12px;text-align:left">
+                  <div>
+                    <div style="font-size:12px;font-weight:700">${s.desc}</div>
+                    <div class="mono" style="font-size:11px;color:var(--muted)">${brDate(s.date)} ${s.time}</div>
+                  </div>
+                  <div class="mono" style="text-align:right">
+                    <strong style="color:var(--success)">+${brl(s.amount)}</strong>
+                    <div style="font-size:10px">${s.reconciled ? 'Conciliado' : 'Selecionar'}</div>
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+          <div class="card">
+            <strong>2. Parear com OS em Aberto</strong>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">
+              ${openList.map((o) => `
+                <div class="kpi-box row-between">
+                  <div>
+                    <div style="font-weight:700;font-size:13px">${o.customer}</div>
+                    <div class="mono" style="font-size:11px;color:var(--muted)">OS #${o.osCode} · ${brl(o.balance)}</div>
+                  </div>
+                  <button type="button" class="btn-primary btn-sm" ${!state.selectedStmtId ? 'disabled style="opacity:.45"' : ''} onclick="reconcilePix('${state.selectedStmtId}','${o.id}')">Conciliar</button>
+                </div>
+              `).join('') || '<p style="color:var(--muted)">Todas as OS estão quitadas.</p>'}
+            </div>
+          </div>
+        ` : ''}
+
+        ${state.finSubTab === 'comissoes' ? `
+          <div class="card" style="display:flex;flex-direction:column;gap:8px">
+            <strong>Comissões por Vendedor</strong>
+            ${state.sellers.map((s) => {
+              const sales = state.orders.filter((o) => o.seller === s.name).reduce((a, o) => a + o.total, 0);
+              const comm = (sales * s.pct) / 100;
+              return `
+                <div class="kpi-box row-between">
+                  <div>
+                    <div style="font-weight:700">${s.name}</div>
+                    <div class="mono" style="font-size:11px;color:var(--muted)">Vendas: ${brl(sales)} (${s.pct}%)</div>
+                  </div>
+                  <strong class="mono" style="color:var(--success)">${brl(comm)}</strong>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        ` : ''}
+
+        ${state.finSubTab === 'sistema' ? `
+          <div class="card" style="display:flex;flex-direction:column;gap:10px">
+            <strong>Configurações da Versão Portátil Mobile</strong>
+            <div style="font-size:12px;color:var(--muted)">Os dados são salvos automaticamente no seu celular (localStorage). Você pode restaurar os dados originais da Conhecendo Ilhabela a qualquer momento.</div>
+            <button type="button" class="btn-outline" onclick="openLoginModal()">Testar Tela de Login Tindo</button>
+            <button type="button" class="btn-warning" onclick="resetAll()">Restaurar Dados Originais</button>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function render() {
+      const main = document.getElementById('app-main');
+      if (state.currentTab === 'painel') main.innerHTML = renderPainel();
+      else if (state.currentTab === 'os') main.innerHTML = renderOS();
+      else if (state.currentTab === 'operacao') main.innerHTML = renderOperacao();
+      else if (state.currentTab === 'catalogo') main.innerHTML = renderCatalogo();
+      else if (state.currentTab === 'financeiro') main.innerHTML = renderFinanceiro();
+    }
+
+    /* ================= MODALS ================= */
+    function closeModal() {
+      document.getElementById('modal-root').innerHTML = '';
+    }
+
+    function openNewOrderModal() {
+      const root = document.getElementById('modal-root');
+      root.innerHTML = `
+        <div class="modal-backdrop">
+          <div class="modal-sheet">
+            <div class="modal-head">
+              <strong>Nova Ordem de Serviço</strong>
+              <button type="button" class="btn-outline btn-sm" onclick="closeModal()">Fechar</button>
+            </div>
+            <form class="modal-body" onsubmit="submitNewOrder(event)">
+              <div><label>Nome do Titular *</label><input id="f-name" required placeholder="Ex: MARIANA SILVA" /></div>
+              <div class="grid-2">
+                <div><label>WhatsApp</label><input id="f-phone" placeholder="11999990000" /></div>
+                <div><label>CPF</label><input id="f-cpf" placeholder="000.000.000-00" /></div>
+              </div>
+              <div>
+                <label>Passeio / Roteiro</label>
+                <select id="f-tour" onchange="recalcOrderModal()">
+                  ${state.tours.map((t) => `<option value="${t.id}">${t.name} (${t.type} · ${brl(t.adt)})</option>`).join('')}
+                </select>
+              </div>
+              <div class="grid-2">
+                <div><label>Data</label><input id="f-date" type="date" value="${TODAY}" /></div>
+                <div><label>Píer de Embarque</label><select id="f-pier">${state.piers.map((p) => `<option>${p}</option>`).join('')}</select></div>
+              </div>
+              <div class="grid-2">
+                <div><label>Adultos (ADT)</label><input id="f-adt" type="number" min="1" value="2" oninput="recalcOrderModal()" /></div>
+                <div><label>Crianças (CHD)</label><input id="f-chd" type="number" min="0" value="0" oninput="recalcOrderModal()" /></div>
+              </div>
+              <div class="grid-2">
+                <div><label>Cupom (ILHABELA5 / VERAO10)</label><input id="f-coupon" oninput="recalcOrderModal()" placeholder="Opcional" /></div>
+                <div><label>Sinal Pago (R$)</label><input id="f-paid" type="number" min="0" value="0" oninput="recalcOrderModal()" /></div>
+              </div>
+              <div class="grid-2">
+                <div><label>Vendedor</label><select id="f-seller">${state.sellers.map((s) => `<option>${s.name}</option>`).join('')}</select></div>
+                <div><label>Canal</label><select id="f-channel">${state.channels.map((c) => `<option>${c}</option>`).join('')}</select></div>
+              </div>
+              <div class="kpi-box row-between mono" id="f-summary"></div>
+              <button type="submit" class="btn-primary">Emitir OS & Gerar Voucher</button>
+            </form>
+          </div>
+        </div>
+      `;
+      recalcOrderModal();
+    }
+
+    function recalcOrderModal() {
+      const t = state.tours.find((x) => x.id === document.getElementById('f-tour').value);
+      const adt = Number(document.getElementById('f-adt').value || 0);
+      const chd = Number(document.getElementById('f-chd').value || 0);
+      const paid = Number(document.getElementById('f-paid').value || 0);
+      const cCode = (document.getElementById('f-coupon').value || '').trim().toUpperCase();
+      const coupon = state.coupons.find((c) => c.code === cCode);
+      const gross = t.type === 'Privativo' ? t.adt : (adt * t.adt + chd * t.chd);
+      const disc = coupon ? Math.round((gross * coupon.pct) / 100) : 0;
+      const total = Math.max(0, gross - disc);
+      const bal = Math.max(0, total - paid);
+      document.getElementById('f-summary').innerHTML = `
+        <span>Total: <strong>${brl(total)}</strong></span>
+        <span style="color:${bal > 0 ? 'var(--warning)' : 'var(--success)'}">A cobrar: <strong>${brl(bal)}</strong></span>
+      `;
+      return { t, adt, chd, paid, total, bal };
+    }
+
+    function submitNewOrder(e) {
+      e.preventDefault();
+      const { t, adt, chd, paid, total, bal } = recalcOrderModal();
+      const maxCode = Math.max(...state.orders.map((o) => Number(o.osCode) || 2236380));
+      const nextCode = String(maxCode + 1);
+      const newOrd = {
+        id: 'o-' + Date.now(),
+        osCode: nextCode,
+        customer: document.getElementById('f-name').value.trim().toUpperCase(),
+        cpf: document.getElementById('f-cpf').value.trim() || 'Não informado',
+        phone: document.getElementById('f-phone').value.trim() || '12999990000',
+        hotel: 'Ilhabela',
+        tourName: t.name,
+        type: t.type,
+        date: document.getElementById('f-date').value,
+        time: t.time,
+        pier: document.getElementById('f-pier').value,
+        pax: { adt, chd, inf: 0, sen: 0 },
+        total,
+        paid,
+        balance: bal,
+        method: paid > 0 ? 'PIX' : 'Não informado',
+        seller: document.getElementById('f-seller').value,
+        channel: document.getElementById('f-channel').value,
+        boarding: 'Aguardando',
+        scheduleId: '',
+      };
+      state.orders.unshift(newOrd);
+      saveState();
+      closeModal();
+      showToast(`OS #${nextCode} emitida!`);
+      render();
+      openVoucher(newOrd.id);
+    }
+
+    function openVoucher(orderId) {
+      const o = state.orders.find((x) => x.id === orderId);
+      if (!o) return;
+      const waText = encodeURIComponent(
+        `*VOUCHER VCH-${o.osCode} — CONHECENDO ILHABELA*\n` +
+        `Titular: ${o.customer}\nPasseio: ${o.tourName} (${o.type})\n` +
+        `Data: ${brDate(o.date)} às ${o.time}\nEmbarque: ${o.pier}\n` +
+        `PAX: ${totalPax(o)}\nSaldo no embarque: ${brl(o.balance)}`
+      );
+      document.getElementById('modal-root').innerHTML = `
+        <div class="modal-backdrop">
+          <div class="modal-sheet">
+            <div class="modal-head no-print">
+              <strong class="mono">Voucher VCH-${o.osCode}</strong>
+              <button type="button" class="btn-outline btn-sm" onclick="closeModal()">Fechar</button>
+            </div>
+            <div class="modal-body">
+              <div class="voucher-paper">
+                <div class="row-between" style="border-bottom:1px solid #cbd5e1;padding-bottom:10px;margin-bottom:10px">
+                  <div>
+                    <strong style="font-size:16px">Conhecendo Ilhabela</strong>
+                    <div style="font-size:11px;color:#475569">Voucher Oficial de Embarque</div>
+                  </div>
+                  <div class="mono" style="text-align:right">
+                    <strong style="color:#0284c7">VCH-${o.osCode}</strong>
+                    <div style="font-size:11px">OS #${o.osCode}</div>
+                  </div>
+                </div>
+                <div style="font-size:13px;line-height:1.6">
+                  <div><strong>Titular:</strong> ${o.customer}</div>
+                  <div><strong>CPF:</strong> <span class="mono">${o.cpf}</span></div>
+                  <div><strong>Passeio:</strong> ${o.tourName} (${o.type})</div>
+                  <div><strong>Data / Hora:</strong> <span class="mono">${brDate(o.date)} às ${o.time}</span></div>
+                  <div><strong>Embarque:</strong> ${o.pier}</div>
+                  <div><strong>Passageiros:</strong> <span class="mono">${totalPax(o)} PAX (${o.pax.adt} ADT · ${o.pax.chd} CHD)</span></div>
+                </div>
+                <div style="margin-top:12px;padding:12px;border-radius:10px;background:#0f172a;color:#fff" class="row-between mono">
+                  <div>
+                    <div style="font-size:11px;color:#94a3b8">Total: ${brl(o.total)}</div>
+                    <div style="font-size:11px;color:#34d399">Pago: ${brl(o.paid)}</div>
+                  </div>
+                  <div style="text-align:right">
+                    <div style="font-size:10px;color:#94a3b8">SALDO NO PÍER</div>
+                    <strong style="font-size:16px;color:#fbbf24">${brl(o.balance)}</strong>
+                  </div>
+                </div>
+              </div>
+              <div class="grid-2 no-print">
+                <a class="btn btn-success" href="https://wa.me/?text=${waText}" target="_blank" style="text-decoration:none">Enviar WhatsApp</a>
+                <button type="button" class="btn-primary" onclick="window.print()">Imprimir / PDF</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openLoginModal() {
+      document.getElementById('modal-root').innerHTML = `
+        <div class="modal-backdrop">
+          <div class="modal-sheet">
+            <div class="modal-head">
+              <strong>Acesso Conhecendo Ilhabela</strong>
+              <button type="button" class="btn-outline btn-sm" onclick="closeModal()">Fechar</button>
+            </div>
+            <form class="modal-body" onsubmit="event.preventDefault(); closeModal(); showToast('Autenticado como 781 - Felipe!');">
+              <div><label>Login</label><input type="email" value="conhecendoilhabela@gmail.com" /></div>
+              <div><label>Senha</label><input type="password" value="12345678" class="mono" /></div>
+              <button type="submit" class="btn-primary">Entrar no Sistema</button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    render();
+  </script>
+</body>
+</html>
