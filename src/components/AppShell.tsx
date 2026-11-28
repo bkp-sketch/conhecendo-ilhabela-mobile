@@ -25,6 +25,7 @@ import {
   CheckCircle2,
   AlertTriangle,
   Info,
+  Sparkles,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useErp } from '@/context/ErpContext';
@@ -32,6 +33,7 @@ import { NewOrderModal } from '@/components/NewOrderModal';
 import { VoucherModal } from '@/components/VoucherModal';
 import { PaymentDrawer } from '@/components/PaymentDrawer';
 import { MirrorReceiptModal } from '@/components/MirrorReceiptModal';
+import { AiAssistantModal } from '@/components/AiAssistantModal';
 
 const NAV_ITEMS = [
   { href: '/', label: 'Visão Geral & Painel', icon: LayoutDashboard },
@@ -61,6 +63,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
   const [globalSearch, setGlobalSearch] = useState('');
+  const [aiModalOpen, setAiModalOpen] = useState(false);
 
   if (pathname === '/login') {
     return (
@@ -261,6 +264,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
 
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setAiModalOpen(true)}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-cyan-500/15 via-sky-500/10 to-indigo-500/15 border border-cyan-500/40 text-cyan-600 dark:text-cyan-400 hover:border-cyan-500 font-semibold text-xs shadow-sm transition-all cursor-pointer"
+              title="Abrir Concierge Náutico com IA (Google AI Studio / Gemini)"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-cyan-500 animate-pulse" />
+              <span>IA Studio</span>
+            </button>
+
             <Link
               href="/login"
               className={cn(
@@ -362,6 +375,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <VoucherModal />
       <PaymentDrawer />
       <MirrorReceiptModal />
+      <AiAssistantModal open={aiModalOpen} onClose={() => setAiModalOpen(false)} />
       <ToastStack toasts={toasts} dismissToast={dismissToast} />
     </div>
   );
